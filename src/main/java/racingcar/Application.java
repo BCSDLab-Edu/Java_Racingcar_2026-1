@@ -6,6 +6,10 @@ import camp.nextstep.edu.missionutils.Randoms;
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
+        String[] cars = inputCar();
+        int rounds = inputCarmoveNumber();
+        int[] distances = move(cars, rounds);
+        printWinners(cars, distances);
     }
 
     private static String[] inputCar(){
