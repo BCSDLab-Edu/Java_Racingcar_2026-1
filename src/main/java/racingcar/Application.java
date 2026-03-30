@@ -65,5 +65,18 @@ public class Application {
         System.out.println(); //차량 구분
     }//자동차 전진 출력
 
+    private static int[] move(String[] cars, int rounds) {
+        int[] distances = new int[cars.length]; // 각 자동차 이동 거리
+        System.out.println("\n실행 결과");
+        for (int i = 0; i < rounds; i++) { // 라운드 반복
+            for (int j = 0; j < cars.length; j++) { // 각 자동차 반복
+                moveCar(distances, j); // 이동
+                printCarProgress(cars[j], distances[j]); // 진행 상태 출력
+            }
+            System.out.println(); // 라운드 구분
+        }
+        return distances;
+    }//자동차 이동
+
 
 }
