@@ -35,6 +35,19 @@ public class Application {
         return names;
     } //자동차 이름 입력
 
+    private static int inputCarmoveNumber() {
+        System.out.println("자동차 이동 횟수를 입력해 주세요: ");
+        String moveNumber = Console.readLine(); //자동차 이동 횟수 입력받기
+        int moveCount;
+        try {
+            moveCount = Integer.parseInt(moveNumber); //정수로 변환
+            if (moveCount <= 0) //0개 이하 오류
+                throw new IllegalArgumentException("1회 이상 입력가능합니다.");
+        } catch (NumberFormatException e) { //숫자 아니면 오류
+            throw new IllegalArgumentException("숫자만 입력 가능합니다.");
+        }
+        return moveCount;
+    }//자동차 이동횟수
 
 
 }
