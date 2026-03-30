@@ -1,6 +1,7 @@
 package racingcar;
 
 import camp.nextstep.edu.missionutils.Console;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class Application {
     public static void main(String[] args) {
@@ -48,6 +49,13 @@ public class Application {
         }
         return moveCount;
     }//자동차 이동횟수
+
+    private static void moveCar(int[] distances, int index) {
+        int random = Randoms.pickNumberInRange(0, 9); // 0~9 랜덤 숫자 추출
+        if (random >= 4) {// 4 이상이면 전진
+            distances[index]++;
+        }
+    }//랜덤 값
 
 
 }
