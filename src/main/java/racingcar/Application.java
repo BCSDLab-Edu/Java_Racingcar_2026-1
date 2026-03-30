@@ -57,5 +57,13 @@ public class Application {
         }
     }//랜덤 값
 
+    private static void printCarProgress(String carName, int distance) {
+        System.out.print(carName + " : "); // 자동차 이름 출력
+        for (int i = 0; i < distance; i++) { // 이동 거리만큼 '-' 출력
+            System.out.print("-");
+        }
+        System.out.println(); //차량 구분
+    }//자동차 전진 출력
+
 
 }
