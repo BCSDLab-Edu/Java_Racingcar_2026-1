@@ -78,5 +78,26 @@ public class Application {
         return distances;
     }//자동차 이동
 
+    private static void printWinners(String[] cars, int[] distances) {
+        int maxDistance = 0; //최대 이동거리
+        for (int distance : distances) {
+            if (distance > maxDistance) { //이동거리가 가장 큰 수로 저장
+                maxDistance = distance;
+            }
+        }
+
+        System.out.print("최종 우승자 : ");
+        boolean first = true; //우승자 중 맨앞
+        for (int i = 0; i < cars.length; i++) { //최대거리로 우승자 찾기
+            if (distances[i] == maxDistance) {
+                if (!first) { //처음 우승자 제외하고 쉼표 추가
+                    System.out.print(", ");
+                }
+                System.out.print(cars[i]);
+                first = false; //우승자 한명 나오면 false로 (쉼표추가)
+            }
+        }
+        System.out.println();
+    }//우승자 발표
 
 }
