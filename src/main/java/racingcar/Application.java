@@ -2,67 +2,62 @@ package racingcar;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
-import java.util.Scanner;
-
 public class Application {
     public static void main(String[] args) {
-        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
-        Scanner sc = new Scanner(System.in);
-        String[] cars = sc.nextLine().split(",");
-        int max = 0;    //우승자 구할때 사용
+
+        String[] cars = Input.InputNames().split(",");
+        int max = 0;
 
         for (int i = 0; i < cars.length; i++) {
-            if (cars[i].isEmpty()) {
-                throw new IllegalArgumentException("이름은 비어 있을 수 없음");
+            if (cars[i].isBlank()) {
+                throw new IllegalArgumentException("이름은 비어 있을 수 없습니다.");
             }
             if (!cars[i].equals(cars[i].trim())) {
-                throw new IllegalArgumentException("이름에 공백 불가");
+                throw new IllegalArgumentException("이름 앞뒤 공백은 허용되지 않습니다.");
+            }
+            if (cars[i].contains(" ")) {
+                throw new IllegalArgumentException("이름에 공백은 포함될 수 없습니다.");
             }
             if (cars[i].length() > 5) {
-                throw new IllegalArgumentException("이름은 5자 이하");
+                throw new IllegalArgumentException("이름은 5자 이하여야 합니다.");
             }
+
             for (int j = i + 1; j < cars.length; j++) {
                 if (cars[i].equals(cars[j])) {
-                    throw new IllegalArgumentException("중복 이름 불가");
+                    throw new IllegalArgumentException("중복된 이름은 사용할 수 없습니다.");
                 }
             }
         }
-
-        System.out.println("시도할 회수는 몇회인가요?");
-        String input = sc.nextLine();
 
         int tryNum;
         try {
-            tryNum = Integer.parseInt(input);
+            tryNum = Integer.parseInt(Input.InputCount());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("횟수는 숫자여야 함");
+            throw new IllegalArgumentException("시도 횟수는 숫자여야 합니다.");
+        }
+
+        if (tryNum < 1) {
+            throw new IllegalArgumentException("시도 횟수는 1 이상이어야 합니다.");
         }
 
         int[] arr = new int[cars.length];
-        if (tryNum < 1) {
-            throw new IllegalArgumentException("횟수는 1 이상");
-        }
 
         System.out.println();
         System.out.println("실행 결과");
-        String a = "-";
 
         for (int i = 0; i < tryNum; i++) {
             for (int j = 0; j < cars.length; j++) {
-
                 if (Randoms.pickNumberInRange(0, 9) >= 4) {
-                    arr[j] += 1;
+                    arr[j]++;
                 }
                 System.out.print(cars[j] + " : ");
-                System.out.println(a.repeat(arr[j]));
+                System.out.println("-".repeat(arr[j]));
             }
             System.out.println();
         }
 
         for (int i = 0; i < arr.length; i++) {
-            if (arr[i] > max) {
-                max = arr[i];
-            }
+            if (arr[i] > max) max = arr[i];
         }
 
         System.out.print("최종 우승자 : ");
@@ -70,12 +65,12 @@ public class Application {
 
         for (int i = 0; i < arr.length; i++) {
             if (arr[i] == max) {
-                if (!first) {
-                    System.out.print(", ");
-                }
+                if (!first) System.out.print(", ");
                 System.out.print(cars[i]);
                 first = false;
             }
         }
+
+        System.out.println();
     }
 }
