@@ -6,13 +6,13 @@ import camp.nextstep.edu.missionutils.Randoms;
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
-        String[] cars = inputCar();
-        int rounds = inputCarmoveNumber();
-        int[] distances = move(cars, rounds);
+        String[] cars = inputCarList();
+        int rounds = inputCarMoveCount();
+        int[] distances = printCarMoveProgress(cars, rounds);
         printWinners(cars, distances);
     }
 
-    private static String[] inputCar(){
+    private static String[] inputCarList(){
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)");
         String carName = Console.readLine(); //이름 입력받기
         String[] names = carName.split(",", -1); //쉼표 구분
@@ -38,9 +38,9 @@ public class Application {
         }
 
         return names;
-    } //자동차 이름 입력
+    }
 
-    private static int inputCarmoveNumber() {
+    private static int inputCarMoveCount() {
         System.out.println("자동차 이동 횟수를 입력해 주세요: ");
         String moveNumber = Console.readLine(); //자동차 이동 횟수 입력받기
         int moveCount;
@@ -52,35 +52,35 @@ public class Application {
             throw new IllegalArgumentException("숫자만 입력 가능합니다.");
         }
         return moveCount;
-    }//자동차 이동횟수
+    }
 
-    private static void moveCar(int[] distances, int index) {
+    private static void randomCarMove(int[] distances, int index) {
         int random = Randoms.pickNumberInRange(0, 9); // 0~9 랜덤 숫자 추출
         if (random >= 4) {// 4 이상이면 전진
             distances[index]++;
         }
-    }//랜덤 값
+    }
 
-    private static void printCarProgress(String carName, int distance) {
+    private static void printCarMove(String carName, int distance) {
         System.out.print(carName + " : "); // 자동차 이름 출력
         for (int i = 0; i < distance; i++) { // 이동 거리만큼 '-' 출력
             System.out.print("-");
         }
         System.out.println(); //차량 구분
-    }//자동차 전진 출력
+    }
 
-    private static int[] move(String[] cars, int rounds) {
+    private static int[] printCarMoveProgress(String[] cars, int rounds) {
         int[] distances = new int[cars.length]; // 각 자동차 이동 거리
         System.out.println("\n실행 결과");
         for (int i = 0; i < rounds; i++) { // 라운드 반복
             for (int j = 0; j < cars.length; j++) { // 각 자동차 반복
-                moveCar(distances, j); // 이동
-                printCarProgress(cars[j], distances[j]); // 진행 상태 출력
+                randomCarMove(distances, j); // 이동
+                printCarMove(cars[j], distances[j]); // 진행 상태 출력
             }
             System.out.println(); // 라운드 구분
         }
         return distances;
-    }//자동차 이동
+    }
 
     private static void printWinners(String[] cars, int[] distances) {
         int maxDistance = 0; //최대 이동거리
@@ -102,6 +102,6 @@ public class Application {
             }
         }
         System.out.println();
-    }//우승자 발표
+    }
 
 }
