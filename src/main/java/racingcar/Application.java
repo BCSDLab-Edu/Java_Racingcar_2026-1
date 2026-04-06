@@ -5,11 +5,11 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.*;
 
 
-class CarNames {
+class Car {// 클래스 이름 단수형으로
     String name;
     int moveCount;
 
-    public CarNames(String name) {
+    public Car(String name) {
         this.name = name;
     }
     public void move(){
@@ -29,16 +29,16 @@ public class Application {
 
         String[] a = input.split(",");
 
-        List<CarNames> cars = new ArrayList<>();
+        List<Car> cars = new ArrayList<>();
         for (String name : a) {
             if (name.isEmpty()) {throw new IllegalArgumentException("비어있음");}
             if (name.length()>5) {throw new IllegalArgumentException("5자초과");}
             if (name.contains(" ")) {throw new IllegalArgumentException("공백포함됨");}
-            cars.add(new CarNames(name));
+            cars.add(new Car(name));
         }
 
         Set<String> dupCheck = new HashSet<>();
-        for (CarNames c: cars){dupCheck.add(c.name);}
+        for (Car c: cars){dupCheck.add(c.name);}
 
         if (dupCheck.size() != cars.size()) {throw new IllegalArgumentException("중복");}
 
@@ -57,7 +57,7 @@ public class Application {
         System.out.println("실행 결과");
 
         for(int i=n; i>0; i--){
-            for(CarNames c:cars){
+            for(Car c:cars){
                 int r = Randoms.pickNumberInRange(0,9);
                 if(r>=4){
                     c.move();
@@ -69,9 +69,10 @@ public class Application {
 
 
 
+
         List<String> winner = new ArrayList<>();
         int max = 0;
-        for(CarNames c: cars ){
+        for(Car c: cars ){
             if(max==c.getMoveCount()){
                 winner.add(c.name);
             } else if(max<c.getMoveCount()){
