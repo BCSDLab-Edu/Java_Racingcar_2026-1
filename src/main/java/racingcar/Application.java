@@ -2,6 +2,15 @@ package racingcar;
 
 public class Application {
     public static void main(String[] args) {
-        // TODO: 프로그램 구현
+
+        String[] cars = Input.InputNames().split(",");
+        Exception.ExceptionName(cars);
+
+        int tryNum = Exception.ExceptionNum(Input.InputCount());
+
+        RacingGame game = new RacingGame(cars);
+
+        game.play(tryNum);
+        game.printWinners();
     }
 }
