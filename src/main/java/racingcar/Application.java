@@ -5,17 +5,23 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.*;
 
 
-class Car {// 클래스 이름 단수형으로
-    String name;
-    int moveCount;
+class Car {
+    private final String name;
+    private int moveCount;
 
     public Car(String name) {
         this.name = name;
     }
-    public void move(){
+
+    public void move() {
         moveCount++;
     }
-    public int getMoveCount(){
+
+    public String getName() {
+        return name;
+    }
+
+    public int getMoveCount() {
         return moveCount;
     }
 }
